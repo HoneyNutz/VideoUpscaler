@@ -1,8 +1,18 @@
+import importlib.util
 import os
+import sys
 import cv2
 import numpy as np
 import torch
 from tqdm import tqdm
+
+# basicsr 1.4.2 (its last release) imports torchvision.transforms.functional_tensor,
+# which torchvision 0.17 removed. Point the old name at its replacement so we can
+# run a patched torch.
+if importlib.util.find_spec("torchvision.transforms.functional_tensor") is None:
+    import torchvision.transforms.functional as _tv_functional
+    sys.modules["torchvision.transforms.functional_tensor"] = _tv_functional
+
 from basicsr.archs.rrdbnet_arch import RRDBNet
 from realesrgan import RealESRGANer
 from realesrgan.archs.srvgg_arch import SRVGGNetCompact

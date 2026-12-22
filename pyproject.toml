@@ -26,9 +26,9 @@ classifiers = [
     "Intended Audience :: Developers",
 ]
 dependencies = [
-    # PyTorch - pinned versions for compatibility
-    "torch==2.0.1",
-    "torchvision==0.15.2",
+    # PyTorch - 2.13+ for security fixes; app/video_processor.py shims basicsr for it
+    "torch>=2.13.0",
+    "torchvision>=0.28.0",
     # Core dependencies - NumPy constraint to prevent 2.x compatibility issues
     "numpy>=1.24.0,<2.0.0",
     "opencv-python>=4.8.0",

@@ -83,29 +83,29 @@ def get_torch_install_command(gpu_type):
     if gpu_type == "mps":
         # Apple Silicon - use compatible PyTorch version
         torch_packages = [
-            "torch==2.0.1",
-            "torchvision==0.15.2"
+            "torch>=2.13.0",
+            "torchvision>=0.28.0"
         ]
     elif gpu_type == "cuda":
         # NVIDIA GPU - use CUDA-enabled PyTorch
         torch_packages = [
-            "torch>=2.0.0+cu118",
-            "torchvision>=0.15.0+cu118"
+            "torch>=2.13.0",
+            "torchvision>=0.28.0"
         ]
         # Add CUDA index
-        base_packages.append("--index-url https://download.pytorch.org/whl/cu118")
+        base_packages.append("--index-url https://download.pytorch.org/whl/cu126")
     elif gpu_type == "rocm":
         # AMD GPU - use ROCm-enabled PyTorch
         torch_packages = [
-            "torch>=2.0.0+rocm5.4.2",
-            "torchvision>=0.15.0+rocm5.4.2"
+            "torch>=2.13.0",
+            "torchvision>=0.28.0"
         ]
-        base_packages.append("--index-url https://download.pytorch.org/whl/rocm5.4.2")
+        base_packages.append("--index-url https://download.pytorch.org/whl/rocm7.2")
     else:
         # CPU only
         torch_packages = [
-            "torch>=2.0.0+cpu",
-            "torchvision>=0.15.0+cpu"
+            "torch>=2.13.0",
+            "torchvision>=0.28.0"
         ]
         base_packages.append("--index-url https://download.pytorch.org/whl/cpu")
     
@@ -126,17 +126,17 @@ def update_pyproject_toml(gpu_type):
     
     # Define GPU-specific dependency sets
     if gpu_type == "mps":
-        torch_deps = '''    "torch==2.0.1",
-    "torchvision==0.15.2",'''
+        torch_deps = '''    "torch>=2.13.0",
+    "torchvision>=0.28.0",'''
     elif gpu_type == "cuda":
-        torch_deps = '''    "torch>=2.0.0",
-    "torchvision>=0.15.0",'''
+        torch_deps = '''    "torch>=2.13.0",
+    "torchvision>=0.28.0",'''
     elif gpu_type == "rocm":
-        torch_deps = '''    "torch>=2.0.0",
-    "torchvision>=0.15.0",'''
+        torch_deps = '''    "torch>=2.13.0",
+    "torchvision>=0.28.0",'''
     else:  # cpu
-        torch_deps = '''    "torch>=2.0.0",
-    "torchvision>=0.15.0",'''
+        torch_deps = '''    "torch>=2.13.0",
+    "torchvision>=0.28.0",'''
     
     # Update dependencies section
     base_deps = '''    "numpy>=1.24.0",
@@ -179,16 +179,16 @@ def install_dependencies(gpu_type):
     
     if gpu_type == "cuda":
         # Install CUDA PyTorch
-        cmd = f"uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118"
+        cmd = f"uv pip install 'torch>=2.13.0' 'torchvision>=0.28.0' --index-url https://download.pytorch.org/whl/cu126"
     elif gpu_type == "rocm":
         # Install ROCm PyTorch  
-        cmd = f"uv pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm5.4.2"
+        cmd = f"uv pip install 'torch>=2.13.0' 'torchvision>=0.28.0' --index-url https://download.pytorch.org/whl/rocm7.2"
     elif gpu_type == "cpu":
         # Install CPU-only PyTorch
-        cmd = f"uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu"
+        cmd = f"uv pip install 'torch>=2.13.0' 'torchvision>=0.28.0' --index-url https://download.pytorch.org/whl/cpu"
     else:  # mps
         # Install standard PyTorch (works with MPS)
-        cmd = "uv pip install torch==2.0.1 torchvision==0.15.2"
+        cmd = "uv pip install 'torch>=2.13.0' 'torchvision>=0.28.0'"
     
     success, output, error = run_command(cmd)
     if not success:
